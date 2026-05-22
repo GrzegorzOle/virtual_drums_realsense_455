@@ -1,0 +1,18 @@
+# Virtual Drums – project dependencies
+# Python >= 3.11 (3.11/3.12 recommended for pygame-ce)
+
+pyrealsense2>=2.55              # Intel RealSense SDK
+mediapipe>=0.10                 # Pose estimation
+# WARNING: install ONLY ONE of the OpenCV packages below!
+# opencv-contrib-python is required by mediapipe on Fedora/Wayland.
+# Do NOT install opencv-python at the same time – causes conflicts and breaks cv2.imread.
+opencv-contrib-python>=4.10     # Image display + visualisation (includes contrib modules)
+numpy>=1.26                     # Numerical computations
+
+# Audio – choose ONE backend:
+pygame-ce>=2.4.0                # Option A: pygame Community Edition (recommended)
+# sounddevice>=0.5.1            # Option B: if pygame-ce is unavailable
+# soundfile>=0.13.0             # Option B: used together with sounddevice
+
+# Fedora – system dependencies (if camera or GUI is missing):
+#   sudo dnf install python3-devel mesa-libGL librealsense2-devel
