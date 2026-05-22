@@ -76,7 +76,7 @@ def default_zones() -> List[DrumZone]:
             sound_key="hihat",
             x_min=0.05, x_max=0.28,
             y_min=0.25, y_max=0.68,
-            color=(30, 215, 255),   # gold
+            color=(30, 215, 255),   # orange-yellow
         ),
         DrumZone(
             name="Snare",
