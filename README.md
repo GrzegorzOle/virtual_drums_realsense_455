@@ -17,6 +17,8 @@ A real-time air-drumming system using a camera, [MediaPipe](https://developers.g
 - **Auto-download** of the MediaPipe pose model on first run (~30 MB)
 - **Sound backend auto-detection:** pygame-ce (preferred) or sounddevice fallback
 
+![Virtual Drums](drums.jpg)
+
 ---
 
 ## Project structure
