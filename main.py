@@ -1,3 +1,11 @@
+"""Entry point for Virtual Drums."""
+from virtual_drums.app import VirtualDrumsApp
+
+
+def main() -> None:
+    """Create and start the Virtual Drums application."""
+    app = VirtualDrumsApp()
+    app.run()
 """
 main.py – Virtual Drums main loop
 Run:  python main.py

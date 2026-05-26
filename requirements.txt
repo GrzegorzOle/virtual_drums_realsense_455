@@ -1,3 +1,8 @@
+pyrealsense2>=2.54.0
+mediapipe>=0.10.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+pygame>=2.5.0
 # Virtual Drums – project dependencies
 # Python >= 3.11 (3.11/3.12 recommended for pygame-ce)
 
