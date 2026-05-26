@@ -68,6 +68,7 @@ def ensure_model(model_path: Path = _DEFAULT_MODEL_PATH) -> Path:
         return model_path
 
     print(f"[virtual_drums] Downloading Pose Landmarker model → {model_path}")
+    model_path.parent.mkdir(parents=True, exist_ok=True)
     try:
         urllib.request.urlretrieve(_MODEL_URL, model_path)
     except Exception as exc:
