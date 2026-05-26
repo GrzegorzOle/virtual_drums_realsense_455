@@ -30,7 +30,7 @@ class RealSenseCamera:
         )
         self._pipeline.start(config)
 
-    def read(self) -> np.ndarray | None:
+    def read(self) -> "np.ndarray | None":
         """Block until the next frame arrives and return it as a BGR array.
 
         Returns ``None`` when no colour frame is available in the composite
