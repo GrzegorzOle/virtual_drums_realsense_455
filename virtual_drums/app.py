@@ -60,24 +60,20 @@ class VirtualDrumsApp:
 
                 # Check every tracked landmark for drum hits
                 for pt in points:
-                    # Mirror x coordinate to match the flipped frame
-                    mirrored_x = 1.0 - pt.x
-                    hit_zone = self.detector.update(
-                        pt.name, mirrored_x, pt.y, self.sounds
-                    )
+                    if pt.visibility < 0.3:
+                        continue  # ignore likely-occluded landmarks (reduces false hits)
+
+                    # Landmarks are computed from the already-mirrored frame.
+                    hit_zone = self.detector.update(pt.name, pt.x, pt.y, self.sounds)
                     if hit_zone is not None:
                         self._active_zone = hit_zone
                         self._active_landmark = pt.name
                         self._hit_time = now
 
-                # Visualise (use mirrored x for drawing too)
-                mirrored_points = [
-                    pt._replace(x=1.0 - pt.x) for pt in points
-                ]
                 draw_zones(bgr, self.zones, self._active_zone)
                 draw_landmarks(
                     bgr,
-                    mirrored_points,
+                    points,
                     self._active_zone,
                     self._active_landmark,
                 )
